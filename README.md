@@ -1,3 +1,5 @@
+<img src="icon/icon-1024.png" width="160" alt="Mavka icon">
+
 # Mavka
 
 Named after Mavka, the forest spirit of Ukrainian folklore and heroine of
