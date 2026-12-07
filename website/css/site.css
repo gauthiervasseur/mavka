@@ -291,8 +291,6 @@ kbd { font-family: var(--pixel); font-size: 8px; background: var(--ink); color: 
 .keys kbd { font-size: 12px; padding: 8px 10px; margin: 0; }
 .single { grid-template-columns: minmax(0, 560px); justify-content: center; }
 .repo { font-family: var(--pixel); font-size: 8px; line-height: 2.2; color: var(--ink-dim); text-align: center; margin-top: 26px; }
-.dl-status { font-size: 19px; color: var(--green); min-height: 1.4em; margin: 8px 0 0; }
-.dl-status.err { color: var(--yellow); }
 @media (max-width: 900px) { .howto { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .menu { right: 8px; width: 82%; font-size: 11px; top: 32px; }

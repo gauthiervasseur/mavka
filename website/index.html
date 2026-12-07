@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mavka Screen Recorder</title>
-  <meta name="claude:search" content="Download page for Mavka, a free Mac menu bar screen recorder that captures on-screen video with its own digital sound, never the microphone. Styled like a 1980s arcade cabinet with a synthwave sunset, neon grid and pixel fonts. Covers features, hotkeys, install steps and an FAQ, with a download button for the Mac app.">
   <meta name="description" content="Mavka records your Mac's screen with the video's own sound, taken digitally from macOS, never from the microphone. One hotkey, full screen or an area, MP4 at 60 fps.">
   <meta property="og:title" content="Mavka · clean screen recordings for Mac">
   <meta property="og:description" content="Press ⌃⌥⌘R. Record the screen with the video's own sound. The room stays out.">
@@ -160,8 +159,7 @@
           <h3>MAC APP</h3>
           <p class="dl-meta">.DMG · <span data-size>1.7 MB</span></p>
           <p class="platform-for">macOS 15 Sequoia or later · Apple silicon &amp; Intel</p>
-          <a class="btn btn-primary big" id="dl" href="download/Mavka-latest.dmg" data-asset="/_blob/4afa07dc8e5edf60c062f5acfe95a14c" download="Mavka-1.0.dmg">DOWNLOAD ▼</a>
-          <p class="dl-status" id="dlStatus" role="status"></p>
+          <a class="btn btn-primary big" id="dl" href="download/Mavka-latest.dmg" download="Mavka-1.0.dmg">DOWNLOAD ▼</a>
           <ol class="install">
             <li><b>Open</b> <code>Mavka-1.0.dmg</code> from your Downloads folder.</li>
             <li><b>Drag</b> Mavka onto the Applications folder.</li>
@@ -222,31 +220,6 @@
 
   <script>
   {
-    // Download: inside Claude the page asks the downloads capability to save the file;
-    // on a plain static host the link downloads it directly.
-    const btn = document.getElementById('dl');
-    const status = document.getElementById('dlStatus');
-    let saver = null;
-    if (window.claude && window.claude.use) {
-      window.claude.use('downloads').then(function (d) { saver = d; }).catch(function () {});
-    }
-    btn.addEventListener('click', function (e) {
-      if (!saver) return;
-      e.preventDefault();
-      status.className = 'dl-status';
-      status.textContent = 'LOADING…';
-      fetch(btn.dataset.asset || btn.getAttribute('href'))
-        .then(function (r) { if (!r.ok) throw { code: 'fetch' }; return r.blob(); })
-        .then(function (blob) { return saver.save({ filename: 'Mavka-1.0.zip', data: blob }); })
-        .then(function () { status.textContent = 'SAVED! CHECK YOUR DOWNLOADS FOLDER.'; })
-        .catch(function (err) {
-          status.className = 'dl-status err';
-          status.textContent = err && err.code === 'declined' ? 'DOWNLOAD CANCELLED.'
-            : err && err.code === 'rate_limited' ? 'ONE MOMENT, THEN TRY AGAIN.'
-            : 'COULD NOT SAVE HERE. OPEN THIS PAGE IN A BROWSER ON YOUR MAC.';
-        });
-    });
-
     // You know the code.
     const seq = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
     let pos = 0;
