@@ -60,3 +60,9 @@ System Settings › Privacy & Security › Open Anyway).
 On first use, allow Mavka in **System Settings › Privacy & Security ›
 Screen & System Audio Recording**, then quit and reopen it.
 Because the app is ad-hoc signed, a rebuild may require re-enabling it there.
+
+## Download page
+
+`website/` is a static download page in the same arcade style as Tatko and Zhaba.
+`./make-dmg.sh` refreshes `website/download/` (the .dmg, plus a .zip of it); upload the
+whole `website/` folder to any static host.

@@ -33,3 +33,11 @@ hdiutil create -volname "Mavka $VERSION" -srcfolder "$OUT" \
 rm -rf "$OUT"
 
 echo "Created: $DMG"
+
+# Copy it to the download site: the .dmg, and a .zip of it (pages hosted in Claude can only offer a .zip).
+mkdir -p website/download
+rm -f website/download/Mavka-*(N)
+cp "$DMG" "website/download/Mavka-$VERSION.dmg"
+(cd build && zip -q -X "../website/download/Mavka-$VERSION.zip" "Mavka-$VERSION.dmg")
+cp "website/download/Mavka-$VERSION.zip" website/download/Mavka-latest.zip
+echo "Updated: website/download/"
