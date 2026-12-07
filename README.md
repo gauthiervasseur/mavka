@@ -63,6 +63,7 @@ Because the app is ad-hoc signed, a rebuild may require re-enabling it there.
 
 ## Download page
 
-`website/` is a static download page in the same arcade style as Tatko and Zhaba.
-`./make-dmg.sh` refreshes `website/download/` (the .dmg, plus a .zip of it); upload the
-whole `website/` folder to any static host.
+`website/` is a static download page in the same arcade style as Tatko and Zhaba,
+published at https://gauthiervasseur.github.io/mavka/.
+On every push to `main`, the GitHub Actions workflow in `.github/workflows/pages.yml`
+builds the DMG on a Mac runner (`./make-dmg.sh` fills `website/download/`) and deploys `website/`.

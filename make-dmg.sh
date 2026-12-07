@@ -40,4 +40,5 @@ rm -f website/download/Mavka-*(N)
 cp "$DMG" "website/download/Mavka-$VERSION.dmg"
 (cd build && zip -q -X "../website/download/Mavka-$VERSION.zip" "Mavka-$VERSION.dmg")
 cp "website/download/Mavka-$VERSION.zip" website/download/Mavka-latest.zip
+cp "$DMG" website/download/Mavka-latest.dmg
 echo "Updated: website/download/"
